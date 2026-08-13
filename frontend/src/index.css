@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Styles ─── */
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply bg-navy-950 text-gray-100 font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-navy-600;
+  }
+}
+
+/* ─── Component Utilities ─── */
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 ease-out;
+  }
+  .glass-card-hover:hover {
+    @apply bg-white/10 border-white/20 -translate-y-1;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-teal-200;
+  }
+
+  .gradient-text-amber {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-amber-200;
+  }
+
+  /* Glow effect */
+  .glow-teal {
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.15),
+      0 0 60px rgba(20, 184, 166, 0.05);
+  }
+
+  .glow-amber {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.15),
+      0 0 60px rgba(245, 158, 11, 0.05);
+  }
+
+  /* Skill badge */
+  .skill-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
+           bg-teal-500/15 text-teal-300 border border-teal-500/20
+           transition-all duration-200;
+  }
+  .skill-badge:hover {
+    @apply bg-teal-500/25 border-teal-500/40;
+  }
+
+  /* Proficiency-specific badge variants */
+  .skill-badge-beginner {
+    @apply bg-gray-500/15 text-gray-300 border-gray-500/20;
+  }
+  .skill-badge-intermediate {
+    @apply bg-blue-500/15 text-blue-300 border-blue-500/20;
+  }
+  .skill-badge-advanced {
+    @apply bg-teal-500/15 text-teal-300 border-teal-500/20;
+  }
+  .skill-badge-expert {
+    @apply bg-amber-500/15 text-amber-300 border-amber-500/20;
+  }
+
+  /* Avatar */
+  .avatar {
+    @apply rounded-full object-cover border-2 border-white/10;
+  }
+  .avatar-sm {
+    @apply w-8 h-8;
+  }
+  .avatar-md {
+    @apply w-12 h-12;
+  }
+  .avatar-lg {
+    @apply w-20 h-20;
+  }
+  .avatar-xl {
+    @apply w-32 h-32;
+  }
+
+  /* Search input */
+  .search-input {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl
+           px-5 py-3.5 text-white placeholder-gray-400
+           focus:outline-none focus:border-teal-500/50 focus:ring-2 focus:ring-teal-500/20
+           transition-all duration-300;
+  }
+
+  /* Navigation link */
+  .nav-link {
+    @apply flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+           text-gray-300 hover:text-white hover:bg-white/5
+           transition-all duration-200;
+  }
+  .nav-link-active {
+    @apply text-teal-400 bg-teal-500/10;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply glass-card p-6 text-center;
+  }
+  .stat-value {
+    @apply text-3xl font-bold gradient-text;
+  }
+  .stat-label {
+    @apply text-sm text-gray-400 mt-1;
+  }
+
+  /* Page container */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  }
+
+  /* Section header */
+  .section-header {
+    @apply text-xl font-semibold text-white mb-4;
+  }
+
+  /* Loading skeleton */
+  .skeleton {
+    @apply bg-white/5 rounded-lg animate-pulse;
+  }
+
+  /* Empty state */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-16 text-gray-400;
+  }
+}
+
+/* ─── Page transition ─── */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* ─── Confetti animation for celebrations ─── */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100%) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confetti-fall 3s ease-in-out forwards;
+}

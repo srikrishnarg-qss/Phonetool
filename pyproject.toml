@@ -1,0 +1,15 @@
+[project]
+name = "phonetool"
+dynamic = ["version"]
+requires-python = ">=3.10"
+description = "In-house employee directory and org chart tool inspired by Amazon Phonetool"
+readme = "README.md"
+authors = [{name = "Your Company"}]
+license = {text = "MIT"}
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench]
+app-name = "phonetool"

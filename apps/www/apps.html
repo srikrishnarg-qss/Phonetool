@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PhoneTool — Employee Directory & Org Chart" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>PhoneTool</title>
+    <script type="module" crossorigin src="/assets/phonetool/frontend/assets/index-BzGISImH.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/phonetool/frontend/assets/index-CMF9RD3j.css">
+  </head>
+  <body class="bg-navy-950 text-gray-100 font-sans antialiased">
+    <div id="app"></div>
+  
+          <script>
+              {% for key in boot %}
+              window["{{ key }}"] = {{ boot[key] | tojson }};
+              {% endfor %}
+          </script>
+          </body>
+          
+</html>

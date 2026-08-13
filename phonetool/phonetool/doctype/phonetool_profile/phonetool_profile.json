@@ -1,0 +1,195 @@
+{
+    "actions": [],
+    "autoname": "field:employee",
+    "creation": "2024-01-01 00:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "employee",
+        "employee_name",
+        "column_break_identity",
+        "nickname",
+        "pronouns",
+        "section_break_about",
+        "bio",
+        "fun_fact",
+        "section_break_contact",
+        "slack_handle",
+        "column_break_social",
+        "github_handle",
+        "linkedin_url",
+        "section_break_work",
+        "timezone",
+        "column_break_location",
+        "office_location",
+        "floor",
+        "desk_number",
+        "section_break_skills",
+        "skills"
+    ],
+    "fields": [
+        {
+            "fieldname": "employee",
+            "fieldtype": "Link",
+            "in_list_view": 1,
+            "in_standard_filter": 1,
+            "label": "Employee",
+            "options": "Employee",
+            "reqd": 1,
+            "unique": 1
+        },
+        {
+            "fetch_from": "employee.employee_name",
+            "fieldname": "employee_name",
+            "fieldtype": "Data",
+            "in_list_view": 1,
+            "label": "Employee Name",
+            "read_only": 1
+        },
+        {
+            "fieldname": "column_break_identity",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "nickname",
+            "fieldtype": "Data",
+            "label": "Nickname"
+        },
+        {
+            "default": "",
+            "fieldname": "pronouns",
+            "fieldtype": "Select",
+            "label": "Pronouns",
+            "options": "\nHe/Him\nShe/Her\nThey/Them\nOther"
+        },
+        {
+            "fieldname": "section_break_about",
+            "fieldtype": "Section Break",
+            "label": "About"
+        },
+        {
+            "fieldname": "bio",
+            "fieldtype": "Small Text",
+            "label": "Bio"
+        },
+        {
+            "fieldname": "fun_fact",
+            "fieldtype": "Small Text",
+            "label": "Fun Fact"
+        },
+        {
+            "fieldname": "section_break_contact",
+            "fieldtype": "Section Break",
+            "label": "Social & Contact"
+        },
+        {
+            "fieldname": "slack_handle",
+            "fieldtype": "Data",
+            "label": "Slack / Chat Handle"
+        },
+        {
+            "fieldname": "column_break_social",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "github_handle",
+            "fieldtype": "Data",
+            "label": "GitHub Username"
+        },
+        {
+            "fieldname": "linkedin_url",
+            "fieldtype": "Data",
+            "label": "LinkedIn URL",
+            "options": "URL"
+        },
+        {
+            "fieldname": "section_break_work",
+            "fieldtype": "Section Break",
+            "label": "Workspace"
+        },
+        {
+            "fieldname": "timezone",
+            "fieldtype": "Data",
+            "label": "Timezone"
+        },
+        {
+            "fieldname": "column_break_location",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "office_location",
+            "fieldtype": "Link",
+            "in_list_view": 1,
+            "label": "Office Location",
+            "options": "Office Location"
+        },
+        {
+            "fieldname": "floor",
+            "fieldtype": "Data",
+            "label": "Floor"
+        },
+        {
+            "fieldname": "desk_number",
+            "fieldtype": "Data",
+            "label": "Desk Number"
+        },
+        {
+            "fieldname": "section_break_skills",
+            "fieldtype": "Section Break",
+            "label": "Skills & Expertise"
+        },
+        {
+            "fieldname": "skills",
+            "fieldtype": "Table",
+            "label": "Skills",
+            "options": "Employee Skill"
+        }
+    ],
+    "index_web_pages_for_search": 0,
+    "links": [
+        {
+            "link_doctype": "Employee",
+            "link_fieldname": "employee"
+        }
+    ],
+    "modified": "2024-01-01 00:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "Phonetool",
+    "name": "Phonetool Profile",
+    "naming_rule": "By fieldname",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        },
+        {
+            "create": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "HR Manager",
+            "share": 1,
+            "write": 1
+        },
+        {
+            "read": 1,
+            "role": "Employee",
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": [],
+    "track_changes": 1
+}
